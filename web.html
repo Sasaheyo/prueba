@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Burger | Moises Toribio Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
+        .glass { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); }
+        .marquee { animation: marquee 20s linear infinite; }
+        @keyframes marquee {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+    </style>
+</head>
+<body class="bg-neutral-50 text-neutral-900">
+
+    <div class="bg-black text-yellow-500 py-2 overflow-hidden border-b border-yellow-500/30">
+        <div class="marquee whitespace-nowrap font-bold uppercase text-xs tracking-[0.3em]">
+            🔥 BIENVENIDOS A LA COCINA DE MOISES TORIBIO — 20% OFF EN "VOLCANO SPICY" — CALIDAD PREMIUM 100% ARTESANAL 🔥
+        </div>
+    </div>
+
+    <nav class="sticky top-0 z-50 glass border-b border-neutral-200 px-6 py-4 flex justify-between items-center">
+        <div class="text-2xl font-extrabold tracking-tighter uppercase">
+            MASTER<span class="text-yellow-600">BURGER</span>
+        </div>
+        <div class="hidden md:flex gap-10 font-bold text-xs uppercase tracking-widest">
+            <a href="#menu" class="hover:text-yellow-600 transition">La Carta</a>
+            <a href="#cocineros" class="hover:text-yellow-600 transition">Moises Toribio</a>
+            <a href="#fidelizacion" class="hover:text-yellow-600 transition">Clientes VIP</a>
+        </div>
+        <div class="flex items-center gap-5">
+            <button onclick="document.getElementById('modal-vip').classList.toggle('hidden')" class="bg-yellow-500 text-black px-5 py-2 rounded-full font-extrabold text-[10px] uppercase shadow-lg hover:bg-black hover:text-white transition">Club VIP</button>
+            <div class="relative cursor-pointer group" onclick="abrirCheckout()">
+                <i class="fa-solid fa-cart-shopping text-xl group-hover:scale-110 transition"></i>
+                <span id="cart-counter" class="absolute -top-3 -right-3 bg-red-600 text-white text-[10px] w-5 h-5 flex items-center justify-center rounded-full font-bold">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative h-[70vh] flex items-center justify-center overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1920" class="absolute inset-0 w-full h-full object-cover brightness-50">
+        <div class="relative z-10 text-center text-white px-4">
+            <h1 class="text-6xl md:text-8xl font-extrabold tracking-tighter mb-4 uppercase">Irresistible.</h1>
+            <p class="text-lg md:text-2xl font-light max-w-2xl mx-auto mb-10 text-neutral-300">La firma gastronómica de <b>Moises Toribio</b>: hamburguesas de autor creadas para paladares exigentes.</p>
+            <a href="#menu" class="bg-white text-black px-12 py-5 rounded-full font-black uppercase text-sm hover:bg-yellow-500 transition shadow-2xl">Ver Menú</a>
+        </div>
+    </header>
+
+    <section id="menu" class="py-24 max-w-7xl mx-auto px-6">
+        <div class="flex flex-col items-center mb-16">
+            <h2 class="text-5xl font-extrabold uppercase italic tracking-tighter">La Carta del Chef</h2>
+            <div class="h-1 w-24 bg-yellow-500 mt-4"></div>
+        </div>
+        
+        <div class="grid gap-20">
+            <div class="flex flex-col md:flex-row gap-12 items-center bg-white p-8 rounded-[3rem] shadow-sm border border-neutral-100 hover:shadow-xl transition-shadow">
+                <div class="md:w-1/2 overflow-hidden rounded-[2rem]">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=800" class="w-full h-[450px] object-cover hover:scale-105 transition duration-700">
+                </div>
+                <div class="md:w-1/2 space-y-6">
+                    <div class="flex justify-between items-start">
+                        <h3 class="text-4xl font-extrabold uppercase tracking-tighter">The Master Classic</h3>
+                        <span class="text-2xl font-black text-yellow-600">$12.00</span>
+                    </div>
+                    <p class="text-neutral-500 text-lg leading-relaxed font-light">
+                        La favorita de Moises: 180g de carne de res madurada, doble cheddar fundido y emulsión de ajo asado en pan brioche artesanal.
+                    </p>
+                    <button onclick="addToCart('Master Classic', 12.00)" class="w-full bg-black text-white py-5 rounded-2xl font-bold uppercase tracking-widest hover:bg-yellow-500 hover:text-black transition">Añadir al Pedido</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cocineros" class="bg-neutral-900 py-24 px-6 text-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-4xl font-black mb-12 uppercase italic tracking-tighter text-center">Maestro de la Llama</h2>
+            <div class="flex justify-center">
+                <div class="group relative overflow-hidden rounded-[3rem] max-w-2xl w-full">
+                    <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?q=80&w=800" class="w-full h-[600px] object-cover grayscale group-hover:grayscale-0 transition duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent flex flex-col justify-end p-10">
+                        <p class="text-yellow-500 font-bold uppercase text-sm tracking-widest mb-2">Chef Ejecutivo & Fundador</p>
+                        <h4 class="text-5xl font-black">Moises Toribio</h4>
+                        <p class="text-neutral-300 mt-4 text-lg italic leading-relaxed">
+                            "En Master Burger, no solo cocinamos carne; diseñamos experiencias. Cada hamburguesa que sale de mi cocina lleva mi sello personal de calidad y sabor."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="fidelizacion" class="py-24 max-w-4xl mx-auto px-6">
+        <div class="bg-yellow-500 p-12 rounded-[4rem] shadow-xl text-center">
+            <h2 class="text-4xl font-black text-black uppercase tracking-tighter mb-4">Club VIP de Moises</h2>
+            <p class="text-black/70 mb-10 font-medium">Únete para recibir beneficios exclusivos directamente del Chef.</p>
+            <form onsubmit="handleRegistro(event)" id="form-vip" class="flex flex-col md:flex-row gap-4">
+                <input type="text" placeholder="Nombre" class="flex-1 p-5 rounded-2xl outline-none" required>
+                <input type="email" placeholder="Email" class="flex-1 p-5 rounded-2xl outline-none" required>
+                <button class="bg-black text-white px-10 py-5 rounded-2xl font-black uppercase hover:scale-105 transition">Registrarme</button>
+            </form>
+            <div id="vip-code-container" class="hidden mt-8 p-6 bg-black text-yellow-500 rounded-3xl font-black text-2xl animate-bounce">
+                ¡BIENVENIDO! TU CÓDIGO ES: <span id="user-code"></span>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-white border-t py-16 px-6 text-center">
+        <h4 class="text-2xl font-black italic tracking-tighter mb-6">MASTERBURGER BY MOISES TORIBIO</h4>
+        <div class="flex justify-center gap-8 mb-8">
+            <a href="#" class="text-3xl text-neutral-300 hover:text-pink-600 transition"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="text-3xl text-neutral-300 hover:text-blue-700 transition"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" class="text-3xl text-neutral-300 hover:text-green-500 transition"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+        <p class="text-neutral-400 text-xs font-bold uppercase tracking-widest">Copyright 2026 | El Alto, Bolivia</p>
+    </footer>
+
+    <script>
+        let total = 0; let count = 0;
+        function addToCart(nombre, precio) {
+            total += precio; count++;
+            document.getElementById('cart-counter').innerText = count;
+            alert(`Añadido: ${nombre}\nMoises Toribio está preparando tu orden.`);
+        }
+        function abrirCheckout() {
+            if(count === 0) return alert("Tu carrito está vacío.");
+            const envio = confirm(`Total: $${total.toFixed(2)}\n\n¿Deseas DELIVERY?`);
+            const tarjeta = prompt("Introduce tu tarjeta (simulación):");
+            if(tarjeta) {
+                alert("¡Pedido confirmado por Chef Moises!");
+                total = 0; count = 0; document.getElementById('cart-counter').innerText = "0";
+            }
+        }
+        function handleRegistro(e) {
+            e.preventDefault();
+            const randomCode = "MOISES-" + Math.floor(Math.random() * 8999 + 1000);
+            document.getElementById('user-code').innerText = randomCode;
+            document.getElementById('vip-code-container').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
